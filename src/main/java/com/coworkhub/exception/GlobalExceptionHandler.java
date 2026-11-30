@@ -44,6 +44,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleIntegrity(DataIntegrityViolationException ex) {
         log.warn("Violación de integridad: {}", ex.getMostSpecificCause().getMessage());
         String msg = ex.getMostSpecificCause().getMessage();
+        if (msg != null && msg.toLowerCase().contains(com.coworkhub.domain.Payment.UK_BOOKING)) {
+            return build(HttpStatus.CONFLICT, "La reserva ya fue pagada", ErrorCodes.EX_02);
+        }
         boolean duplicate = msg != null && msg.toLowerCase().contains("duplicate");
         return duplicate
                 ? build(HttpStatus.CONFLICT, "Ya existe un registro con esos datos únicos", ErrorCodes.RN_11)

@@ -89,6 +89,7 @@ public class SecurityConfig {
                         // Miembros: listado solo personal; detalle y consumo -> propiedad en servicio
                         .requestMatchers(HttpMethod.GET, "/api/miembros").hasAnyRole(ADMIN, RECEPTIONIST)
                         .requestMatchers(HttpMethod.GET, "/api/miembros/*", "/api/miembros/*/consumo").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/miembros/*/pagos", "/api/miembros/*/pagos/resumen").authenticated()
                         .requestMatchers("/api/miembros", "/api/miembros/**").hasAnyRole(ADMIN, RECEPTIONIST)
                         // Disponibilidad
                         .requestMatchers(HttpMethod.GET, "/api/disponibilidad").authenticated()

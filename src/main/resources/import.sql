@@ -89,3 +89,9 @@ INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service
 INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service_id) VALUES (2, 10, 12000.00, 6, 3);
 INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service_id) VALUES (3, 2, 5000.00, 9, 2);
 INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service_id) VALUES (4, 3, 8000.00, 14, 1);
+
+INSERT INTO bookings (id, start_time, end_time, attendees, status, room_cost, services_cost, total_cost, cancellation_fee, included_hours_applied, room_id, member_id) VALUES (16, TIMESTAMP(CURDATE() - INTERVAL 6 DAY, '09:00:00'), TIMESTAMP(CURDATE() - INTERVAL 6 DAY, '10:00:00'), 3, 'COMPLETED', 45000.00, 0.00, 45000.00, 0.00, 0.00, 5, 2);
+INSERT INTO bookings (id, start_time, end_time, attendees, status, room_cost, services_cost, total_cost, cancellation_fee, included_hours_applied, room_id, member_id) VALUES (17, TIMESTAMP(CURDATE() - INTERVAL 8 DAY, '10:00:00'), TIMESTAMP(CURDATE() - INTERVAL 8 DAY, '12:00:00'), 1, 'COMPLETED', 30000.00, 0.00, 30000.00, 0.00, 0.00, 4, 2);
+
+INSERT INTO payments (id, method, amount, created_at, booking_id) VALUES (1, 'CARD', 45000.00, TIMESTAMP(CURDATE() - INTERVAL 6 DAY, '10:15:00'), 16);
+INSERT INTO payments (id, method, amount, created_at, booking_id) VALUES (2, 'CASH', 30000.00, TIMESTAMP(CURDATE() - INTERVAL 8 DAY, '12:10:00'), 17);
